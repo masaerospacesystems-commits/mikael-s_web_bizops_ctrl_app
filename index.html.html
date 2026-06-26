@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Mikael OS : a modern business ops platform</title>
+    <style>
+        :root {
+            --primary: #ff6b6b;
+            --primary-dark: #ff5252;
+            --secondary: #4dd4a8;
+            --background: #06080c;
+            --surface: #0f141b;
+            --surface-2: #161d27;
+            --text-main: #f4f7fb;
+            --text-muted: #8fa0b4;
+            --border: rgba(255,255,255,0.08);
+            --radius: 14px;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+            --accent: #f9b84f;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            color-scheme: dark;
+        }
+
+        body {
+            background: radial-gradient(circle at top, #162032 0%, var(--background) 60%);
+            color: var(--text-main);
+            padding: 16px;
+            line-height: 1.45;
+        }
+
+        .container {
+            max-width: 640px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+            padding: 20px 18px;
+            background: linear-gradient(135deg, rgba(255,107,107,0.16), rgba(77,212,168,0.12));
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        header h1 {
+            font-size: 24px;
+            color: var(--text-main);
+            font-weight: 800;
+            letter-spacing: -0.4px;
+            margin-bottom: 4px;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .card {
+            background: linear-gradient(145deg, var(--surface), var(--surface-2));
+            padding: 18px;
+            border-radius: var(--radius);
+            margin-bottom: 16px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+
+        h2 {
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 14px;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 8px;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 6px;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 13px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-size: 15px;
+            color: var(--text-main);
+            background: rgba(255,255,255,0.03);
+            transition: border-color 0.2s, background-color 0.2s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: rgba(255,255,255,0.05);
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        button {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            border: none;
+            padding: 13px 14px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 15px;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+            box-shadow: 0 4px 12px rgba(255,107,107,0.2);
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        .product-card {
+            background: linear-gradient(145deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+            border: 1px solid var(--border);
+            padding: 16px 12px;
+            border-radius: var(--radius);
+            text-align: center;
+            font-weight: 700;
+            font-size: 15px;
+            cursor: pointer;
+            transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-height: 82px;
+            color: var(--text-main);
+        }
+
+        .product-card:active {
+            transform: translateY(1px);
+            border-color: var(--primary);
+            background: rgba(255,107,107,0.12);
+        }
+
+        .service-card {
+            background: linear-gradient(145deg, rgba(249,184,79,0.16), rgba(249,184,79,0.06));
+            border: 1px dashed var(--accent);
+        }
+
+        .service-card:active {
+            background: rgba(249,184,79,0.22);
+            border-color: var(--accent);
+        }
+
+        .ledger-list {
+            max-height: 260px;
+            overflow-y: auto;
+            margin-bottom: 10px;
+        }
+
+        .ledger-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 14px;
+            gap: 8px;
+        }
+
+        .ledger-item .info {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        .ledger-item .time {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .ledger-item .price-tag {
+            color: var(--secondary);
+            font-weight: 700;
+            font-size: 15px;
+            white-space: nowrap;
+        }
+
+        .total-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 18px;
+            font-weight: 800;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px dashed var(--border);
+            color: var(--secondary);
+        }
+
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(3, 5, 8, 0.78);
+            justify-content: center;
+            align-items: flex-end;
+            z-index: 9999;
+        }
+
+        .modal-box {
+            background: linear-gradient(180deg, var(--surface), var(--surface-2));
+            padding: 20px;
+            border-top-left-radius: 18px;
+            border-top-right-radius: 18px;
+            width: 100%;
+            max-width: 520px;
+            box-shadow: 0 -8px 24px rgba(0,0,0,0.35);
+            animation: slideUp 0.2s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(100%); }
+            to { transform: translateY(0); }
+        }
+
+        .modal-box h3 {
+            font-size: 18px;
+            color: var(--text-main);
+            margin-bottom: 14px;
+            font-weight: 700;
+        }
+
+        .weight-option-btn {
+            background: rgba(255,255,255,0.03);
+            color: var(--text-main);
+            margin-bottom: 10px;
+            padding: 14px;
+            font-size: 15px;
+            text-align: left;
+            display: flex;
+            justify-content: space-between;
+            box-shadow: none;
+            border: 1px solid var(--border);
+        }
+
+        .weight-option-btn:active {
+            background: rgba(255,107,107,0.16);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .weight-option-btn span.price {
+            font-weight: 800;
+        }
+
+        .btn-cancel {
+            background: #4b5563;
+            margin-top: 8px;
+            box-shadow: none;
+        }
+
+        .auth-card {
+            max-width: 520px;
+            margin: 0 auto 16px;
+        }
+
+        .auth-message {
+            margin-bottom: 12px;
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        .auth-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 4px;
+        }
+
+        .btn-secondary {
+            background: rgba(255,255,255,0.06);
+            box-shadow: none;
+            color: var(--text-main);
+            border: 1px solid var(--border);
+        }
+
+        .btn-ghost {
+            margin-top: 10px;
+            background: transparent;
+            box-shadow: none;
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+        }
+
+        .header-actions {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+
+        .user-badge {
+            font-size: 12px;
+            color: var(--text-muted);
+            background: rgba(255,255,255,0.06);
+            border: 1px solid var(--border);
+            padding: 6px 10px;
+            border-radius: 999px;
+        }
+
+        .btn-small {
+            width: auto;
+            padding: 8px 12px;
+            font-size: 13px;
+            background: rgba(255,255,255,0.06);
+            box-shadow: none;
+            border: 1px solid var(--border);
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 12px;
+            }
+
+            .products-grid,
+            .grid-3 {
+                grid-template-columns: 1fr;
+            }
+
+            .card {
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-actions" id="headerActions" style="display:none;">
+                <span id="userBadge" class="user-badge">Signed out</span>
+                <button type="button" class="btn-small" onclick="signOut()">Sign Out</button>
+            </div>
+            <h1>Mikael OS</h1>
+            <p>A Modern Business Operations Platform</p>
+        </header>
+
+        <div class="card auth-card">
+            <h2>🔐 Account Access</h2>
+            <div id="authMessage" class="auth-message">Sign in or create an account to keep your products and sales private.</div>
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="authEmail" placeholder="you@example.com">
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="authPassword" placeholder="At least 6 characters">
+            </div>
+            <div class="auth-actions">
+                <button type="button" onclick="signIn()">Sign In</button>
+                <button type="button" class="btn-secondary" onclick="signUp()">Create Account</button>
+            </div>
+            <button type="button" class="btn-ghost" onclick="resendVerification()">Resend Verification Email</button>
+        </div>
+
+        <div id="appShell" style="display:none;">
+            <div class="card">
+                <h2>🛒 Quick Checkout / መሸጫ ቦርድ</h2>
+                <div id="productsGrid" class="products-grid"></div>
+            </div>
+
+            <div class="card">
+                <h2>✨ Register New Item / አዲስ እቃ መመዝገቢያ</h2>
+                <div class="form-group">
+                    <label>Item Name (የእቃው ስም)</label>
+                    <input type="text" id="inputName" placeholder="e.g., Kundo Berbere">
+                </div>
+                <div class="form-group">
+                    <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+                        <input type="checkbox" id="inputNonWeighted" style="width:auto; margin:0;" onchange="togglePriceMode()">
+                        <span>Not weighted item / ከቁመት ጋር ያልተያያዘ</span>
+                    </label>
+                </div>
+                <div id="weightedPriceFields">
+                    <div class="grid-3" style="margin-bottom: 18px;">
+                        <div>
+                            <label>1 kg Price</label>
+                            <input type="number" id="input1kg" placeholder="1700">
+                        </div>
+                        <div>
+                            <label>1/2 kg Price</label>
+                            <input type="number" id="inputHalf" placeholder="850">
+                        </div>
+                        <div>
+                            <label>1/4 kg Price</label>
+                            <input type="number" id="inputQuarter" placeholder="425">
+                        </div>
+                    </div>
+                </div>
+                <div id="unitPriceField" style="display:none; margin-bottom: 18px;">
+                    <label>Unit Price / ዋጋ</label>
+                    <input type="number" id="inputUnitPrice" placeholder="100">
+                </div>
+                <button onclick="commitNewProduct()">Secure Add Product / አስቀምጥ</button>
+            </div>
+
+            <div class="card">
+                <h2>📈 Today's Financial Stream / የሽያጭ መዝገብ</h2>
+                <div id="ledgerLogStream" class="ledger-list"></div>
+                <div class="total-container">
+                    <span>Total Net Sales:</span>
+                    <span id="totalRevenueBox">0 ብር</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="weightSelectorSheet" class="modal-overlay">
+        <div class="modal-box">
+            <h3 id="targetModalTitle">Select Scale Weight</h3>
+            
+            <button class="weight-option-btn" onclick="executeCheckout('1kg')">
+                <span>1 kg (፩ ኪሎ)</span>
+                <span class="price" id="labelPrice1kg">0</span>
+            </button>
+            
+            <button class="weight-option-btn" onclick="executeCheckout('half')">
+                <span>1/2 kg (ግማሽ ኪሎ)</span>
+                <span class="price" id="labelPriceHalf">0</span>
+            </button>
+            
+            <button class="weight-option-btn" onclick="executeCheckout('quarter')">
+                <span>1/4 kg (ሩብ ኪሎ)</span>
+                <span class="price" id="labelPriceQuarter">0</span>
+            </button>
+            
+            <button class="btn-cancel" onclick="closeSheet()">Cancel / ተመለስ</button>
+        </div>
+    </div>
+
+    <div id="mefchetSheet" class="modal-overlay">
+        <div class="modal-box" style="text-align: left;">
+            <h3 style="color: var(--accent);">መፍጫ (Mefchet Grinding Service)</h3>
+            <p style="font-size: 14px; margin-bottom: 12px; color: var(--text-muted);">Rate: 20 ብር per Kilo</p>
+            
+            <div class="form-group">
+                <label>Enter Exact Weight in KG (e.g., 1.3 or 0.75)</label>
+                <input type="number" step="0.01" id="mefchetWeightInput" placeholder="0.00">
+            </div>
+            
+            <button style="background: var(--accent); box-shadow: 0 2px 6px rgba(255,152,0,0.3); margin-bottom: 10px;" onclick="executeMefchetCheckout()">Calculate & Add Sale</button>
+            <button class="btn-cancel" onclick="closeMefchetSheet()">Cancel / ተመለስ</button>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyDfrDTk928ok8AGrrMDbNpKqf9oa9DzwiY",
+            authDomain: "dadaweb-a8d85.firebaseapp.com",
+            projectId: "dadaweb-a8d85",
+            storageBucket: "dadaweb-a8d85.firebasestorage.app",
+            messagingSenderId: "465549076095",
+            appId: "1:465549076095:web:ace902c50b03934cd9414a",
+            measurementId: "G-BGVHQFM9WB"
+        };
+
+        const app = firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+        const db = firebase.firestore();
+
+        const initialCatalog = [
+            { id: 101, name: "Berbere (በረበረ)", prices: { '1kg': 1700, 'half': 850, 'quarter': 425 } },
+            { id: 102, name: "Shiro (ሽሮ)", prices: { '1kg': 500, 'half': 250, 'quarter': 125 } }
+        ];
+
+        let catalog = [];
+        let revenueLogs = [];
+        let itemSelectedContext = null;
+        let currentUser = null;
+        let unsubscribeData = null;
+
+        function togglePriceMode() {
+            const isNonWeighted = document.getElementById('inputNonWeighted').checked;
+            document.getElementById('weightedPriceFields').style.display = isNonWeighted ? 'none' : 'block';
+            document.getElementById('unitPriceField').style.display = isNonWeighted ? 'block' : 'none';
+        }
+
+        function setAuthMessage(message, isError = false) {
+            const node = document.getElementById('authMessage');
+            node.innerText = message;
+            node.style.color = isError ? '#ff8a80' : 'var(--text-muted)';
+        }
+
+        function showAuthView(message = 'Sign in or create an account to keep your products and sales private.') {
+            document.getElementById('appShell').style.display = 'none';
+            document.getElementById('headerActions').style.display = 'none';
+            setAuthMessage(message);
+        }
+
+        function showAppView() {
+            document.getElementById('appShell').style.display = 'block';
+            document.getElementById('headerActions').style.display = 'flex';
+        }
+
+        function clearAuthFields() {
+            document.getElementById('authEmail').value = '';
+            document.getElementById('authPassword').value = '';
+        }
+
+        function buildPosGrid() {
+            const grid = document.getElementById('productsGrid');
+            grid.innerHTML = '';
+
+            catalog.forEach(item => {
+                const element = document.createElement('div');
+                element.className = 'product-card';
+                element.innerText = item.name;
+                element.onclick = () => handleProductSelection(item);
+                grid.appendChild(element);
+            });
+
+            const mefchetBtn = document.createElement('div');
+            mefchetBtn.className = 'product-card service-card';
+            mefchetBtn.innerHTML = '⚡ መፍጫ<br><span style="font-size:12px; font-weight:normal; color:var(--text-muted);">20 ብር / ኪሎ</span>';
+            mefchetBtn.onclick = () => triggerMefchetSheet();
+            grid.appendChild(mefchetBtn);
+        }
+
+        function syncFinancialLedger() {
+            const viewport = document.getElementById('ledgerLogStream');
+            const calculationNode = document.getElementById('totalRevenueBox');
+            viewport.innerHTML = '';
+
+            let currentTotalSum = 0;
+            revenueLogs.slice().reverse().forEach(receipt => {
+                currentTotalSum += receipt.amount;
+                const record = document.createElement('div');
+                record.className = 'ledger-item';
+                record.innerHTML = `
+                    <div class="info">
+                        <strong>${receipt.itemName}</strong>
+                        <span class="time">${receipt.time} • (${receipt.weightMetric})</span>
+                    </div>
+                    <span class="price-tag">${Number(receipt.amount).toFixed(2)} ብር</span>
+                `;
+                viewport.appendChild(record);
+            });
+            calculationNode.innerText = `${Number(currentTotalSum).toFixed(2)} ብር`;
+        }
+
+        function triggerWeightSheet(product) {
+            itemSelectedContext = product;
+            document.getElementById('targetModalTitle').innerText = product.name;
+            document.getElementById('labelPrice1kg').innerText = product.prices['1kg'] + " ብር";
+            document.getElementById('labelPriceHalf').innerText = product.prices['half'] + " ብር";
+            document.getElementById('labelPriceQuarter').innerText = product.prices['quarter'] + " ብር";
+            document.getElementById('weightSelectorSheet').style.display = 'flex';
+        }
+
+        function closeSheet() {
+            document.getElementById('weightSelectorSheet').style.display = 'none';
+            itemSelectedContext = null;
+        }
+
+        function triggerMefchetSheet() {
+            document.getElementById('mefchetWeightInput').value = '';
+            document.getElementById('mefchetSheet').style.display = 'flex';
+        }
+
+        function closeMefchetSheet() {
+            document.getElementById('mefchetSheet').style.display = 'none';
+        }
+
+        function handleProductSelection(product) {
+            if (product.nonWeighted) {
+                executeSingleUnitCheckout(product);
+            } else {
+                triggerWeightSheet(product);
+            }
+        }
+
+        function saveUserData() {
+            if (!currentUser) return;
+            const ref = db.collection('users').doc(currentUser.uid);
+            ref.set({ catalog, revenueLogs }, { merge: true }).catch(error => console.error(error));
+        }
+
+        function loadDefaultState() {
+            catalog = initialCatalog.map(item => ({ ...item }));
+            revenueLogs = [];
+            buildPosGrid();
+            syncFinancialLedger();
+        }
+
+        function attachUserData(user) {
+            if (unsubscribeData) {
+                unsubscribeData();
+            }
+
+            const ref = db.collection('users').doc(user.uid);
+            ref.get().then(snapshot => {
+                if (!snapshot.exists) {
+                    catalog = initialCatalog.map(item => ({ ...item }));
+                    revenueLogs = [];
+                    return ref.set({ catalog, revenueLogs }, { merge: true });
+                }
+
+                const data = snapshot.data() || {};
+                catalog = Array.isArray(data.catalog) && data.catalog.length ? data.catalog : initialCatalog.map(item => ({ ...item }));
+                revenueLogs = Array.isArray(data.revenueLogs) ? data.revenueLogs : [];
+                buildPosGrid();
+                syncFinancialLedger();
+            }).catch(error => console.error(error));
+
+            unsubscribeData = ref.onSnapshot(snapshot => {
+                if (!snapshot.exists) return;
+                const data = snapshot.data() || {};
+                catalog = Array.isArray(data.catalog) && data.catalog.length ? data.catalog : initialCatalog.map(item => ({ ...item }));
+                revenueLogs = Array.isArray(data.revenueLogs) ? data.revenueLogs : [];
+                buildPosGrid();
+                syncFinancialLedger();
+            });
+        }
+
+        async function signIn() {
+            const email = document.getElementById('authEmail').value.trim();
+            const password = document.getElementById('authPassword').value;
+
+            if (!email || !password) {
+                setAuthMessage('Please enter both email and password.', true);
+                return;
+            }
+
+            try {
+                const result = await auth.signInWithEmailAndPassword(email, password);
+                if (!result.user.emailVerified) {
+                    setAuthMessage('You signed in, but your email is not verified yet. You can still use the app and resend verification if needed.', true);
+                } else {
+                    setAuthMessage('Signed in successfully.');
+                }
+                clearAuthFields();
+            } catch (error) {
+                setAuthMessage(error.message, true);
+            }
+        }
+
+        async function signUp() {
+            const email = document.getElementById('authEmail').value.trim();
+            const password = document.getElementById('authPassword').value;
+
+            if (!email || !password) {
+                setAuthMessage('Please enter both email and password.', true);
+                return;
+            }
+
+            try {
+                const result = await auth.createUserWithEmailAndPassword(email, password);
+                await result.user.sendEmailVerification();
+                setAuthMessage('Account created. A verification email was sent. You can still sign in and use the app while it is pending.', false);
+                clearAuthFields();
+            } catch (error) {
+                if (error.code === 'auth/email-already-in-use') {
+                    try {
+                        const result = await auth.signInWithEmailAndPassword(email, password);
+                        if (!result.user.emailVerified) {
+                            setAuthMessage('That account already exists. You signed in successfully, and you can still use the app while verification is pending.', true);
+                        } else {
+                            setAuthMessage('That account already exists. You signed in successfully.');
+                        }
+                        clearAuthFields();
+                    } catch (signInError) {
+                        setAuthMessage(signInError.message, true);
+                    }
+                } else {
+                    setAuthMessage(error.message, true);
+                }
+            }
+        }
+
+        async function resendVerification() {
+            const user = auth.currentUser;
+            if (!user) {
+                setAuthMessage('Sign in first to resend your verification email.', true);
+                return;
+            }
+            try {
+                await user.sendEmailVerification();
+                setAuthMessage('Verification email sent again. Please check your inbox.', false);
+            } catch (error) {
+                setAuthMessage(error.message, true);
+            }
+        }
+
+        async function signOut() {
+            try {
+                await auth.signOut();
+                currentUser = null;
+                if (unsubscribeData) {
+                    unsubscribeData();
+                    unsubscribeData = null;
+                }
+                loadDefaultState();
+                showAuthView('You have been signed out. Sign in again to continue.');
+                clearAuthFields();
+            } catch (error) {
+                setAuthMessage(error.message, true);
+            }
+        }
+
+        function executeSingleUnitCheckout(product) {
+            const cost = parseFloat(product.unitPrice ?? product.price ?? 0);
+            if (isNaN(cost) || cost <= 0) {
+                alert("This item has no unit price set yet.");
+                return;
+            }
+
+            const freshReceipt = {
+                id: Date.now(),
+                itemName: product.name,
+                weightMetric: 'Unit',
+                amount: parseFloat(cost),
+                time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+            };
+
+            revenueLogs.push(freshReceipt);
+            saveUserData();
+            syncFinancialLedger();
+        }
+
+        function executeCheckout(weightClass) {
+            if (!itemSelectedContext) return;
+
+            const cost = itemSelectedContext.prices[weightClass];
+            const sizeLabelTranslation = weightClass === '1kg' ? '1 kg' : weightClass === 'half' ? '1/2 kg' : '1/4 kg';
+
+            const freshReceipt = {
+                id: Date.now(),
+                itemName: itemSelectedContext.name,
+                weightMetric: sizeLabelTranslation,
+                amount: parseFloat(cost),
+                time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+            };
+
+            revenueLogs.push(freshReceipt);
+            saveUserData();
+            syncFinancialLedger();
+            closeSheet();
+        }
+
+        function executeMefchetCheckout() {
+            const weightValue = parseFloat(document.getElementById('mefchetWeightInput').value);
+            if (isNaN(weightValue) || weightValue <= 0) {
+                alert("Please type a valid weight number!");
+                return;
+            }
+
+            const calculatedCost = weightValue * 20;
+            const mefchetReceipt = {
+                id: Date.now(),
+                itemName: "Mefchet (መፍጫ)",
+                weightMetric: `${weightValue} kg`,
+                amount: parseFloat(calculatedCost),
+                time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+            };
+
+            revenueLogs.push(mefchetReceipt);
+            saveUserData();
+            syncFinancialLedger();
+            closeMefchetSheet();
+        }
+
+        function commitNewProduct() {
+            const nameField = document.getElementById('inputName').value.trim();
+            const isNonWeighted = document.getElementById('inputNonWeighted').checked;
+            const bulkPrice = parseFloat(document.getElementById('input1kg').value) || 0;
+            const midPrice = parseFloat(document.getElementById('inputHalf').value) || 0;
+            const microPrice = parseFloat(document.getElementById('inputQuarter').value) || 0;
+            const unitPrice = parseFloat(document.getElementById('inputUnitPrice').value) || 0;
+
+            if (!nameField) {
+                alert("Please add an item name first!");
+                return;
+            }
+
+            if (isNonWeighted) {
+                if (unitPrice <= 0) {
+                    alert("Please add a unit price for non-weighted items!");
+                    return;
+                }
+            } else if (bulkPrice <= 0 && midPrice <= 0 && microPrice <= 0) {
+                alert("Please add at least one price for weighted items!");
+                return;
+            }
+
+            const freshProductNode = isNonWeighted ? {
+                id: Date.now(),
+                name: nameField,
+                nonWeighted: true,
+                unitPrice: unitPrice
+            } : {
+                id: Date.now(),
+                name: nameField,
+                nonWeighted: false,
+                prices: { '1kg': bulkPrice, 'half': midPrice, 'quarter': microPrice }
+            };
+
+            catalog.push(freshProductNode);
+            saveUserData();
+
+            document.getElementById('inputName').value = '';
+            document.getElementById('input1kg').value = '';
+            document.getElementById('inputHalf').value = '';
+            document.getElementById('inputQuarter').value = '';
+            document.getElementById('inputUnitPrice').value = '';
+            document.getElementById('inputNonWeighted').checked = false;
+            togglePriceMode();
+
+            buildPosGrid();
+        }
+
+        auth.onAuthStateChanged(user => {
+            if (user) {
+                currentUser = user;
+                document.getElementById('userBadge').innerText = user.email || 'Signed in';
+                if (!user.emailVerified) {
+                    setAuthMessage('Your email is not verified yet. You can still use the app, and verification can be sent again from the button below.', true);
+                }
+                showAppView();
+                attachUserData(user);
+            } else {
+                currentUser = null;
+                document.getElementById('userBadge').innerText = 'Signed out';
+                if (unsubscribeData) {
+                    unsubscribeData();
+                    unsubscribeData = null;
+                }
+                loadDefaultState();
+                showAuthView();
+            }
+        });
+
+        togglePriceMode();
+        loadDefaultState();
+        showAuthView();
+    </script>
+</body>
+</html>
